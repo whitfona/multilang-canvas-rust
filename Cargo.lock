@@ -2635,19 +2635,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "multilang-canvas-rust"
-version = "0.1.0"
-dependencies = [
- "laravel-rust",
- "mimalloc",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "tracing",
-]
-
-[[package]]
 name = "laravel-rust-validation-macros"
 version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2897,6 +2884,19 @@ dependencies = [
  "mime",
  "spin",
  "version_check",
+]
+
+[[package]]
+name = "multilang-canvas-rust"
+version = "0.1.0"
+dependencies = [
+ "laravel-rust",
+ "mimalloc",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

@@ -17,10 +17,8 @@ async fn meta_identifies_the_rust_backend(app: Application) {
 
 #[laravel::test]
 async fn an_unknown_brush_is_rejected(app: Application) {
-    app.post_json(
-        "/api/strokes",
-        json!({ "clientId": "c1", "brush": "laser", "color": "#b7410e", "width": 8, "points": [[10, 10]] }),
-    )
-    .await
-    .assert_status(422);
+    app.post("/api/strokes")
+        .json(json!({ "clientId": "c1", "brush": "laser", "color": "#b7410e", "width": 8, "points": [[10, 10]] }))
+        .await
+        .assert_status(422);
 }
