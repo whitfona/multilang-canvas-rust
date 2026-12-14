@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 const STROKES_KEY: &str = "canvas:strokes";
-const STROKE_TTL_MS: i64 = 60_000;
+const STROKE_TTL_MS: i64 = 10_000;
 const CHANNEL: &str = "canvas";
 const BRUSHES: [&str; 4] = ["round", "marker", "spray", "pixel"];
 
