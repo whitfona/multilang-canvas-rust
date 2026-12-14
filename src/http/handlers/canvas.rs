@@ -42,6 +42,10 @@ pub async fn page() -> File {
     File::new("public/canvas/index.html")
 }
 
+pub async fn how_it_works() -> File {
+    File::new("public/canvas/how-it-works.html")
+}
+
 pub async fn meta() -> Json<Value> {
     Json(json!({
         "adapter": "rust",
