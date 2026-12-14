@@ -100,6 +100,22 @@ pub async fn store(request: Request) -> laravel::Result<Response> {
     Ok(Created(json!({ "stroke": stroke })).into_response())
 }
 
+pub async fn clear(request: Request) -> laravel::Result<Response> {
+    let Some(cursor) = parse::<Cursor>(&request) else {
+        return Ok(invalid("The client id is invalid."));
+    };
+    if cursor.client_id.is_empty() || cursor.client_id.len() > 64 {
+        return Ok(invalid("The client id is invalid."));
+    }
+
+    let mut redis = redis::default_connection()?;
+    redis.del(STROKES_KEY).await?;
+
+    publish("canvas.cleared", &json!({ "clientId": cursor.client_id, "adapter": "rust" })).await;
+
+    Ok((StatusCode::ACCEPTED, Json(json!({}))).into_response())
+}
+
 pub async fn store_cursor(request: Request) -> Response {
     let Some(mut cursor) = parse::<Cursor>(&request) else {
         return invalid("The cursor is invalid.");

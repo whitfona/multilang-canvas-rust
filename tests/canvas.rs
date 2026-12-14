@@ -30,3 +30,16 @@ async fn a_model_outside_the_allowed_list_is_rejected(app: Application) {
         .await
         .assert_status(422);
 }
+
+#[laravel::test]
+async fn clearing_the_canvas_removes_every_stroke(app: Application) {
+    app.post("/api/strokes")
+        .json(json!({ "clientId": "c1", "brush": "round", "color": "#b7410e", "width": 8, "points": [[10, 10]] }))
+        .await
+        .assert_status(201);
+    app.get("/api/strokes").await.assert_json_count_at("strokes", 1);
+
+    app.delete("/api/strokes").json(json!({ "clientId": "c2" })).await.assert_status(202);
+
+    app.get("/api/strokes").await.assert_json_count_at("strokes", 0);
+}
