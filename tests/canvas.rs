@@ -22,3 +22,11 @@ async fn an_unknown_brush_is_rejected(app: Application) {
         .await
         .assert_status(422);
 }
+
+#[laravel::test]
+async fn a_model_outside_the_allowed_list_is_rejected(app: Application) {
+    app.post("/api/guesses")
+        .json(json!({ "clientId": "c1", "model": "claude-opus-5-5", "image": "data:image/png;base64,iVBORw0KGgo=" }))
+        .await
+        .assert_status(422);
+}

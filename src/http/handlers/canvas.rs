@@ -58,6 +58,7 @@ pub async fn meta() -> Json<Value> {
             "rust": env("CANVAS_RUST_URL", "/"),
             "go": env("CANVAS_GO_URL", "#"),
         },
+        "ai": { "enabled": !super::guesses::gateway_key().is_empty(), "models": super::guesses::models() },
         "reverb": reverb(),
     }))
 }
@@ -115,7 +116,7 @@ pub async fn store_cursor(request: Request) -> Response {
 }
 
 // A Reverb hiccup should not fail the request; the stroke is already saved.
-async fn publish<P: Serialize + Sync>(event: &str, payload: &P) {
+pub(super) async fn publish<P: Serialize + Sync>(event: &str, payload: &P) {
     if let Err(error) = broadcast::public(CHANNEL).send_now(event, payload).await {
         laravel::report(error);
     }
@@ -166,10 +167,10 @@ fn reverb() -> Value {
     })
 }
 
-fn env(name: &str, fallback: &str) -> String {
+pub(super) fn env(name: &str, fallback: &str) -> String {
     std::env::var(name).ok().filter(|v| !v.is_empty()).unwrap_or_else(|| fallback.to_string())
 }
 
-fn now_ms() -> i64 {
+pub(super) fn now_ms() -> i64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis() as i64).unwrap_or_default()
 }
